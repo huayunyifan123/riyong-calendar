@@ -1,0 +1,308 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日用记 · 开销日历</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:#203e36;font:16px system-ui,"Microsoft YaHei",sans-serif}main{width:min(1130px,94%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:88px}strong{font-size:23px;letter-spacing:2px}button,input,select{font:inherit;color:inherit;border:1px solid #dce5df;background:white;border-radius:10px;padding:9px 14px;cursor:pointer}button:hover{background:#edf6ef}button:focus-visible{outline:2px solid teal}.primary{background:#15654e;color:white;border:0;padding:12px 21px;font-weight:600}.primary:hover{background:#0b503c}small,footer,nav button,.week{font-size:14px;color:#60766e}.hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(115deg,#dcefe3,#eef4da);display:flex;align-items:center;gap:7%;padding:32px 4%;margin-bottom:22px}.hero div{z-index:1}.hero svg{position:absolute;right:0;bottom:0;height:100%}.hero b{display:block;font-size:23px;margin-top:10px;font-weight:600}.hero div:first-child b{font-size:36px;letter-spacing:-1px}.layout{display:grid;grid-template-columns:2.15fr 1fr;gap:20px}section,dialog{background:white;border-radius:20px;border:1px solid #e1e9e3;padding:24px;min-width:0}h2{font-size:20px;margin:0}nav button{padding:6px 11px}.week,#grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.week{padding:22px 0 12px}#grid{gap:5px}#grid button{height:76px;display:flex;align-items:center;flex-direction:column;padding:9px 0;gap:7px;border-color:transparent;background:#f8faf8;min-width:0}#grid button:hover,#grid .active{border-color:#268464;background:#e0f2e7}#grid .today{font-weight:bold;color:#087453;text-decoration:underline;text-underline-offset:4px}#grid .off{color:#a2afa9;background:white}#grid span{color:#166449;font-size:14px;max-width:100%;overflow:hidden}#detail{display:flex;flex-direction:column}.sum{padding:18px 0;border-bottom:1px solid #edf0ed;margin-bottom:10px}.empty{text-align:center;margin:auto;color:#71847d;padding:40px 0}.entry{width:100%;border:0;text-align:left;padding:14px 4px}.entry div{flex:1;min-width:0;overflow-wrap:anywhere}.entry small{display:block;margin-top:3px}#list{max-height:370px;overflow:auto}#detail>.primary{margin-top:auto;width:100%}footer{text-align:center;margin:22px 0}dialog{width:min(410px,94%);color:inherit}dialog::backdrop{background:#102f2759}label{display:block;margin:17px 0;font-size:14px}input,select{display:block;width:100%;margin-top:6px;font-size:16px}#amount{font-size:26px}#remove{color:#b34538}p{line-height:1.7}#backup button{margin:4px}
+@media(max-width:900px){.hero svg{opacity:.38}.layout{grid-template-columns:1fr}section{padding:16px}.empty{padding:20px 0}}
+@media(max-width:600px){header{height:70px}strong{font-size:19px}header button,header .primary{padding:9px;font-size:14px}.hero{padding:18px 14px 54px;justify-content:space-between;gap:4px;margin-bottom:12px}.hero svg{height:55%;opacity:.85}.hero b,.hero div:first-child b{font-size:clamp(15px,4.4vw,21px)}.hero div{min-width:0;overflow-wrap:anywhere}#grid{gap:2px}#grid button{height:57px;padding:5px 0}#grid span{font-size:12px}section{padding:13px 8px}#detail{padding:16px}.layout{gap:12px}h2{font-size:18px}.week{padding:13px 0 9px}nav{gap:5px}}
+[hidden]{display:none!important}
+body{background-size:cover;background-position:center;background-attachment:fixed}
+body.custom header,body.custom footer{background:#ffffffee;border-radius:16px;padding:10px 14px;margin:14px 0;height:auto}
+body.custom .hero{background:#f3fff1e8}body.custom .hero svg{opacity:.55}
+.hero{padding:26px 4%;margin-bottom:15px}.limits,.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.limits{margin-bottom:16px}.limits button{border-radius:16px;text-align:left;padding:16px 22px;font-size:14px}
+.limits .row span{color:#51675e;font-variant-numeric:tabular-nums}
+i{display:block;height:6px;background:#edf2ef;border-radius:9px;margin-top:12px}i i{background:#55a781;transition:width .15s}
+#reminder{background:#fff2d7;border:1px solid #f3dcb5;color:#784918;padding:14px 20px;margin-bottom:16px;line-height:1.7;border-radius:14px;font-size:15px;white-space:pre-line}
+#grid .painted{color:#fff;text-shadow:0 1px 5px #000;background-size:cover;background-position:center}
+#grid .painted span{color:white;font-weight:600}#grid .active{box-shadow:inset 0 0 0 2px #288268}
+.link,.mini,.pick{font-size:14px;color:#15654e;padding:6px 9px;border-radius:9px;background:#ecf5ee;border:0;cursor:pointer}
+.link{background:none}.wrap{flex-wrap:wrap}dialog{width:min(450px,95%);max-height:92dvh;overscroll-behavior:contain}
+dialog::backdrop{backdrop-filter:blur(3px)}label{margin:14px 0 0}.pair label{min-width:0}
+.pair input,.pair select{min-width:0;height:46px;padding:8px;font-size:16px}
+#amount{font-size:22px}.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pictures{display:flex;gap:12px;margin:12px 0}
+.pictures div{position:relative}.pictures button{position:absolute;top:-6px;right:-6px;padding:0;border-radius:100%;width:24px;height:24px}
+img{object-fit:cover;cursor:zoom-in;border-radius:9px;width:52px;height:52px}.pictures img{width:78px;height:78px}
+#large{width:100%;height:80dvh;object-fit:contain;cursor:zoom-out}#zoom{width:min(920px,95%);padding:5px}
+.actions,.wide,.modes{margin-top:18px}.wide{width:100%}#preview{margin-top:18px;height:175px;border-radius:14px;background:#f5f7f5 center/cover}
+#colorPicker{width:60px;padding:0;margin:0;height:34px}.modes button{padding:9px}dialog small{display:block;margin-top:12px;line-height:1.7}
+#toast{position:fixed;inset:auto 0 30px;margin:auto;max-width:90%;border:0;background:#183f36;color:white;border-radius:12px;padding:14px 20px;z-index:9999}
+button:disabled{opacity:.55;cursor:wait}#dayTitle{font-size:18px}.entry strong{white-space:nowrap}
+@media(max-width:650px){
+header,nav{gap:5px}header button,header .primary{padding:9px 7px;font-size:13px}strong{gap:4px!important;letter-spacing:0;font-size:17px}header svg{width:26px}
+.limits{gap:7px;margin-bottom:10px}.limits button{padding:11px;font-size:13px;min-width:0}.limits .row{align-items:flex-start;flex-direction:column;gap:4px;overflow-wrap:anywhere}i{margin-top:8px}
+.hero{padding:16px 12px 42px;margin-bottom:10px}.hero svg{opacity:.68}.pair{gap:8px}dialog{padding:17px}.layout{gap:10px}
+#grid span{font-size:12px;letter-spacing:-.5px}body.custom header{padding:9px 4px}.mini{padding:6px}
+}
+@media(max-width:360px){header svg{display:none}header button,header .primary{padding:8px 5px}#grid span{font-size:11px}}
+
+#toast{white-space:pre-line}#grid .painted.active{outline:2px solid #15654e;outline-offset:1px}#grid .painted.today{color:white}
+</style>
+<main inert><header><strong class="row"><svg width="34" height="34" viewBox="0 0 34 34"><rect y="3" width="34" height="31" rx="9" fill="#15654e"/><path d="M10 2v6M24 2v6M7 13h20M11 21l4 4 8-8" stroke="white" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>日用记</strong><nav><button id="account" onclick="openAccount()">登录 / 注册</button><button onclick="settings()">设置</button><button class="primary" onclick="edit()">＋ 记一笔</button></nav></header>
+<div class="hero"><div><small id="monthLabel"></small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div><small>记账天数</small><b id="days"></b></div>
+<svg viewBox="0 0 450 160" aria-hidden="true"><circle cx="310" cy="58" r="35" fill="#ffd381"/><path fill="#b6d9bc" d="M0 160Q170 24 254 95T450 40V160"/><path fill="#80b79a" d="M60 160Q150 70 248 112Q310 140 450 48V160"/><path fill="#488f75" d="M120 160Q210 94 329 125L450 90V160"/><path fill="#28684f" d="M215 160Q340 133 450 102V160"/><path stroke="#426b56" stroke-width="2" fill="none" d="M181 48q8-3 12 4q3-8 12-8m6-15q6-2 10 3q3-6 9-5"/><path fill="#fff9e5" d="M332 132V107l17-15 17 15v17"/><path fill="#b66742" d="M326 108l23-21 23 21Z"/><path fill="#225645" d="M346 130v-14h8v13M384 122l-14-1 14-47 14 45M411 117l-13-2 13-60 15 57"/></svg></div>
+<div class="limits"><button onclick="settings()"><span class="row"><b>当日支出</b><span id="dailyText"></span></span><i><i id="dailyBar"></i></i></button>
+<button onclick="settings()"><span class="row"><b>本周支出</b><span id="weeklyText"></span></span><i><i id="weeklyBar"></i></i></button></div>
+<div id="reminder" role="status" hidden></div><div class="layout"><section><div class="row"><h2 id="titleMonth"></h2><nav><button aria-label="上个月" onclick="move(-1)">〈</button><button onclick="choose(iso(new Date()))">今天</button><button aria-label="下个月" onclick="move(1)">〉</button></nav></div><div class="week"></div><div id="grid"></div></section>
+<section id="detail"><div class="row"><h2 id="dayTitle"></h2><small id="weekday"></small><button class="mini" onclick="theme(true)">当天背景</button></div><div class="row sum"><small id="count"></small><h2 id="subtotal"></h2></div><div id="list"></div>
+<div class="empty" id="empty"><svg width="110" viewBox="0 0 110 98"><circle cx="55" cy="49" r="45" fill="#edf6ed"/><g transform="rotate(-10 55 49)" stroke="#427e69" stroke-width="2.5" stroke-linejoin="round"><path d="M32 19H78V81L70 76L62 81L54 76L46 81L39 76L32 81Z" fill="white"/><path d="M42 33H68M42 44H58M42 61H68"/><circle cx="76" cy="57" r="16" fill="#ffda8d"/><path d="M70 50l6 7 6-7m-12 8h12m-6 0v7"/></g></svg><p>这一天还没有支出</p></div>
+<button class="primary" onclick="edit()">＋ 添加支出</button></section></div><footer><span id="state">正在读取账目…</span> · <button class="link" onclick="backup.showModal()">数据备份</button></footer></main><dialog id="modal"><form id="form"><div class="row"><h2 id="heading"></h2><button type="button" onclick="modal.close()">取消</button></div>
+<div class="pair"><label>金额（元）<input id="amount" inputmode="decimal" required autofocus placeholder="0.00" pattern="[0-9]{1,8}([.][0-9]{1,2})?"></label><label>分类<select id="cat"></select></label></div>
+<div class="pair"><label>日期<input id="dateField" type="date" min="1000-01-01" max="9999-12-31" required></label><label>具体时间<input id="clockField" type="time"></label></div>
+<label>消费原因<input id="reason" maxlength="120" placeholder="例如，加班太晚，打车回家"></label>
+<label>备注（选填）<input id="note" maxlength="100" placeholder="店名、同行人或其他细节"></label>
+<div class="row"><b>消费图片</b><label class="pick">＋ 添加图片<input type="file" accept="image/*" multiple onchange="photos(this)"></label></div>
+<div id="photosBox" class="pictures"></div><small>最多 3 张，自动压缩保存。请遮挡敏感信息。</small>
+<div class="row actions"><button type="button" id="del">删除</button><button class="primary" style="flex:1">保存支出</button></div></form></dialog>
+<dialog id="prefs"><form id="prefForm"><div class="row"><h2>个人设置</h2><button type="button" onclick="prefs.close()">关闭</button></div>
+<h3>花费提醒</h3><div class="pair"><label>每天（元）<input type="number" min="0" max="99999999" step=".01" id="dayCap" placeholder="不限"></label><label>每周（元）<input type="number" min="0" max="99999999" step=".01" id="weekCap" placeholder="不限"></label></div>
+<small>周一至周日累计，超过额度时提醒。留空或填 0 可关闭。</small>
+<button class="primary wide">保存额度</button></form>
+<h3>外观与数据</h3><div class="row wrap"><button onclick="theme(false)">全局背景</button><button onclick="theme(true)">当天背景</button><button onclick="backup.showModal()">数据备份</button></div></dialog>
+<dialog id="paint"><div class="row"><h2 id="themeTitle"></h2><button onclick="paint.close()">取消</button></div><div id="preview"></div>
+<div class="row wrap"><label class="pick">上传背景图<input type="file" accept="image/*" onchange="bgPhoto(this)"></label><label class="row">自选颜色<input type="color" id="colorPicker" oninput="showBg(this.value)"></label></div>
+<div class="row"><button onclick="showBg('')">恢复默认</button><button class="primary" onclick="applyBg()">应用背景</button></div></dialog>
+<dialog id="backup"><div class="row"><h2>数据备份</h2><button onclick="backup.close()">关闭</button></div><p>包含全部账目、照片、背景和额度。备份文件未加密，请妥善保管。恢复将替换当前账本。</p><button class="primary" onclick="downloadData()">导出备份</button><button onclick="file.click()">恢复备份</button><input type="file" accept=".json" id="file" hidden></dialog>
+<dialog id="auth"><div class="row"><h2 id="accountTitle">我的账号</h2><button onclick="auth.close()">关闭</button></div>
+<form id="loginForm"><div class="pair modes"><button id="loginMode" type="button" onclick="mode(false)">登录</button><button id="regMode" type="button" onclick="mode(true)">注册</button></div>
+<label>用户名<input id="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="3–24 位中文、字母、数字或下划线"></label>
+<label>密码<input id="pwd" type="password" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="至少 10 位"></label>
+<label id="repeatLabel" hidden>再次输入密码<input type="password" id="repeatPwd" autocomplete="new-password"></label>
+<small>本版与茶记及旧站账号独立。云端账本用密码加密，忘记密码无法找回。关闭页面后须重新登录。本机账本不会自动上传。</small>
+<button class="primary wide" id="enter">登录</button></form>
+<div id="profile" hidden><p id="accountInfo"></p><button class="wide" onclick="refreshBook()">同步最新账本</button><button class="wide" onclick="importLocal()">导入本机账本</button><button class="wide" onclick="logout()">退出账号</button></div>
+<div id="offline" hidden><p>本机版可以离线记账。注册和同步请打开在线版，再用「数据备份」导入本机账本。</p><button onclick="backup.showModal()">数据备份</button></div></dialog>
+<dialog id="zoom" onclick="zoom.close()"><img id="large" alt="消费图片"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script>
+const key='riyong-pages.v1',cats='餐饮 交通 购物 居家 娱乐 医疗 学习 旅行 其他'.split(' '),week='一二三四五六日',pad=n=>String(n).padStart(2,'0'),iso=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'),money=n=>'¥'+(n/100).toFixed(2),sum=a=>a.reduce((s,r)=>s+r.c,0)
+let data=[],selected=iso(new Date()),index=-1
+document.querySelector('.week').innerHTML=[...week].map(x=>'<div>'+x+'</div>').join('')
+cats.forEach(x=>cat.add(new Option(x,x)))
+function choose(d){selected=d;render()}
+function move(n){let [y,m]=selected.split('-').map(Number);let d=iso(new Date(y,m-1+n,1));if(d.length===10&&d>='1000')choose(d)}
+function render(){
+data=book.rows;paintSurface(document.body,book.bg);document.body.classList.toggle("custom",!!book.bg);updateBudget();
+let [y,m,d]=selected.split('-').map(Number),today=iso(new Date()),month=selected.slice(0,7),rows=data.filter(x=>x.d.startsWith(month)),daily={}
+for(let r of rows)daily[r.d]=(daily[r.d]||0)+r.c
+let last=new Date(y,m,0).getDate(),offset=(new Date(y,m-1,1).getDay()+6)%7
+titleMonth.textContent=y+' 年 '+m+' 月';monthLabel.textContent=m+' 月总支出';total.textContent=money(sum(rows));avg.textContent=money(sum(rows)/(today.startsWith(month)?+today.slice(-2):last));days.textContent=Object.keys(daily).length+' 天'
+grid.replaceChildren()
+for(let i=0;i<Math.ceil((last+offset)/7)*7;i++){
+let dt=new Date(y,m-1,i-offset+1),s=iso(dt),b=document.createElement('button'),v=daily[s]
+b.className=(s===selected?'active ':'')+(today===s?'today ':'')+(dt.getMonth()+1!==m?'off':'')
+b.textContent=dt.getDate();b.onclick=()=>{choose(s);if(innerWidth<=900)detail.scrollIntoView({behavior:"smooth",block:"nearest"})};b.disabled=s.length!==10||s<'1000'
+if(v){let a=document.createElement('span');a.textContent=v>=100000?+(v/1000000).toFixed(2)+'万':v/100;b.append(a);b.title=money(v)}
+if(book.dates[s])paintSurface(b,book.dates[s],true);grid.append(b)}
+dayTitle.textContent=m+' 月 '+d+' 日';weekday.textContent=(today===selected?'今天 · ':'')+'星期'+week[(new Date(y,m-1,d).getDay()+6)%7]
+let items=rows.filter(x=>x.d===selected);subtotal.textContent=money(sum(items));count.textContent='当日支出 · '+items.length+' 笔';empty.hidden=!!items.length;list.replaceChildren()
+items.sort((a,b)=>(b.time||'').localeCompare(a.time||''))
+for(let r of items){
+ let b=document.createElement('button');b.className='row entry'
+ b.innerHTML='<div><b></b><small></small><small></small></div><strong style="font-size:16px;letter-spacing:0"></strong>'
+ b.querySelector('b').textContent=r.t
+ b.querySelector('small').textContent=[r.time,r.reason].filter(Boolean).join(' · ')
+ b.querySelectorAll('small')[1].textContent=r.n
+ b.lastChild.textContent=money(r.c)
+ if(r.pics?.length)b.prepend(image(r.pics[0]))
+ b.onclick=()=>edit(data.indexOf(r));list.append(b)
+}
+}
+const blank=()=>({v:2,rows:[],day:0,week:0,bg:'',dates:{}})
+let book=blank(),db,rev=0,user=null,busy=false,pics=[],single=false,bg='',timer,registering=false
+const local=location.protocol==='file:',main=document.querySelector('main')
+function say(msg){
+ clearTimeout(timer);toast.textContent=msg
+ if(toast.showPopover){if(toast.matches(':popover-open'))toast.hidePopover();toast.showPopover()}
+ else toast.style.display='block'
+ timer=setTimeout(()=>toast.hidePopover?toast.hidePopover():toast.style.display='none',3800)
+}
+function updateBudget(){
+ account.textContent=user?'我的账号':local?'本机版':'登录 / 注册'
+ state.textContent=user?'已同步 · '+user.name+' · '+(user.size/1048576).toFixed(2)+' / 24 MB':'仅保存在本机浏览器，请定期备份'
+ let start=new Date(selected+'T12:00:00')
+ start.setDate(start.getDate()-(start.getDay()+6)%7)
+ let end=new Date(start);end.setDate(end.getDate()+6)
+ const a=iso(start),z=iso(end),rows=book.rows,msg=[]
+ function meter(total,limit,txt,bar,label,words){
+ txt.textContent=money(total)+(limit?' / '+money(limit):' · 设置额度')
+ bar.style.width=(limit?Math.min(100,total/limit*100):0)+'%'
+ bar.style.background=limit&&total>limit?'#d58a3a':''
+ if(limit&&total>limit)msg.push(label+'已超出 '+money(total-limit)+'。'+words)
+ }
+ meter(sum(rows.filter(r=>r.d===selected)),book.day,dailyText,dailyBar,'当天','辛苦啦，下一笔非必要开销可以留到明天再想想。')
+ meter(sum(rows.filter(r=>r.d>=a&&r.d<=z)),book.week,weeklyText,weeklyBar,'本周','别着急，看看哪些支出可以缓一缓吧。')
+ weeklyText.title=a+' 至 '+z;reminder.hidden=!msg.length;reminder.textContent=msg.join('\n')
+}
+function settings(){dayCap.value=book.day/100||'';weekCap.value=book.week/100||'';prefs.showModal()}
+prefForm.onsubmit=e=>{e.preventDefault();save({...book,day:Math.round(dayCap.value*100),week:Math.round(weekCap.value*100)},selected,prefs)}
+function image(src){let im=new Image();im.src=src;im.alt='查看消费图片';im.onclick=e=>{e.stopPropagation();large.src=src;zoom.showModal()};return im}
+function showPics(){
+ photosBox.replaceChildren()
+ pics.forEach((p,i)=>{let div=document.createElement('div'),b=document.createElement('button');b.type='button';b.textContent='×';b.title='移除图片';b.onclick=()=>{pics.splice(i,1);showPics()};div.append(image(p),b);photosBox.append(div)})
+}
+async function compress(f,max){
+ if(!f.type.startsWith('image/')||f.size>25*1024*1024)throw Error('请选择 25 MB 以内的照片')
+ const im=await createImageBitmap(f),c=document.createElement('canvas')
+ const scale=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale))
+ const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);im.close()
+ let url=c.toDataURL('image/jpeg',.8)
+ if(url.length>950000)url=c.toDataURL('image/jpeg',.55)
+ if(url.length>1500000)throw Error('请换一张小一些的图片')
+ return url
+}
+async function photos(el){
+ const files=Array.from(el.files);el.value=''
+ if(pics.length+files.length>3)return say('每笔最多 3 张图片')
+ await run(async()=>{for(const f of files){pics.push(await compress(f,1280));showPics()}})
+}
+function paintSurface(el,v,cell=false){
+ el.style.backgroundColor='';el.style.backgroundImage='';el.classList.toggle('painted',!!v)
+ if(!v)return
+ const mask='linear-gradient(#102a2473,#102a2473)'
+ if(v.startsWith('#')){el.style.backgroundColor=v;if(cell)el.style.backgroundImage=mask}
+ else el.style.backgroundImage=(cell?mask+',':'')+'url("'+v+'")'
+}
+function theme(day){single=day;themeTitle.textContent=day?selected+' 的背景':'全局背景';showBg((day?book.dates[selected]:book.bg)||'');paint.showModal()}
+function showBg(v){bg=v;paintSurface(preview,v);colorPicker.value=v.startsWith('#')?v:'#e0efe5'}
+async function bgPhoto(el){let f=el.files[0];el.value='';if(f)await run(async()=>showBg(await compress(f,single?480:1600)))}
+function applyBg(){let next={...book,dates:{...book.dates}};if(single){if(bg)next.dates[selected]=bg;else delete next.dates[selected]}else next.bg=bg;save(next,selected,paint)}
+function edit(i=-1){
+ index=i;let r=data[i];heading.textContent=r?'编辑支出':'记一笔';amount.value=r?r.c/100:'';cat.value=r?.t||cats[0];dateField.value=r?.d||selected;clockField.value=r?r.time||'':new Date().toTimeString().slice(0,5);reason.value=r?.reason||'';note.value=r?.n||'';pics=[...(r?.pics||[])];showPics();del.hidden=!r;modal.showModal();amount.focus()
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ let r={d:dateField.value,c:Math.round(+amount.value*100),t:cat.value,n:note.value.trim(),time:clockField.value,reason:reason.value.trim(),pics:[...pics]}
+ if(!r.c)return say('金额需大于零')
+ let a=data.slice();if(index<0)a.unshift(r);else a[index]=r;save({...book,rows:a},r.d,modal)
+}
+del.onclick=()=>{if(confirm('确定删除这笔支出及其图片？'))save({...book,rows:data.filter((_,i)=>i!==index)},selected,modal)}
+function downloadData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(book)],{type:'application/json'}));a.download='日用记-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const validDate=d=>typeof d==='string'&&d.length===10&&d>='1000'&&iso(new Date(d+'T12:00:00'))===d
+const photo=v=>typeof v==='string'&&v.length<1500001&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(v)
+const surface=v=>v===''||/^#[0-9a-f]{6}$/i.test(v)&&typeof v==='string'||photo(v)
+function checked(a){
+ if(Array.isArray(a))a={...blank(),rows:a}
+ const cents=v=>Number.isSafeInteger(v)&&v>=0&&v<1e10
+ if(a?.v!==2||!Array.isArray(a.rows)||!cents(a.day)||!cents(a.week)||!surface(a.bg)||!a.dates||typeof a.dates!=='object'||Array.isArray(a.dates)||!Object.entries(a.dates).every(([d,v])=>validDate(d)&&surface(v))||!a.rows.every(r=>validDate(r.d)&&cents(r.c)&&r.c>0&&cats.includes(r.t)&&typeof r.n==='string'&&r.n.length<=100&&(!r.reason||typeof r.reason==='string'&&r.reason.length<=120)&&(!r.time||typeof r.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))&&(r.pics===undefined||Array.isArray(r.pics)&&r.pics.length<=3&&r.pics.every(photo))))throw Error('备份格式不正确')
+ return a
+}
+file.onchange=()=>run(async()=>{const f=file.files[0];file.value='';if(!f)return;const a=checked(JSON.parse(await f.text()));if(confirm('用 '+a.rows.length+' 笔支出和备份设置替换当前账本？')){await commit(a,a.rows[0]?.d||selected);backup.close();prefs.close()}})
+async function run(fn){
+ if(busy)return
+ busy=true
+ let dialog=Array.from(document.querySelectorAll('dialog[open]')).pop(),root=dialog||main
+ root.inert=true
+ try{await fn()}catch(e){say(e.name==='QuotaExceededError'?'存储空间不足，请先备份':e.name==='TypeError'?'连接失败，请检查网络后重试':e.message||'操作失败，请重试')}
+ finally{root.inert=false;busy=false}
+}
+document.addEventListener('cancel',e=>{if(busy)e.preventDefault()},true)
+function localRead(){return new Promise((ok,no)=>{
+ let r=db.transaction('book').objectStore('book').get('current')
+ r.onsuccess=()=>{try{ok(r.result||{rev:0,book:checked(JSON.parse(localStorage.getItem(key)||'[]'))})}catch(e){no(e)}}
+ r.onerror=()=>no(r.error)
+})}
+function localWrite(next){return new Promise((ok,no)=>{
+ const tx=db.transaction('book','readwrite'),store=tx.objectStore('book'),q=store.get('current')
+ q.onsuccess=()=>{if((q.result?.rev||0)!==rev)return tx.abort();store.put({book:next,rev:rev+1},'current')}
+ tx.oncomplete=()=>{rev++;ok()};tx.onabort=()=>no(tx.error||Error('其他标签页已更新，请刷新后再试'))
+})}
+async function commit(next,date){
+ if(user)await upload(user,next,'save');else await localWrite(next)
+ book=next;choose(date);say(user?'已同步到账户':'已保存在本机')
+}
+function save(next,date,dialog){return run(async()=>{await commit(next,date);dialog.close();if(!reminder.hidden&&(dialog===modal||dialog===prefs)){say(reminder.textContent);reminder.scrollIntoView({block:'nearest',behavior:'smooth'})}})}
+function openAccount(){
+ offline.hidden=!local;profile.hidden=!user;loginForm.hidden=local||!!user
+ accountTitle.textContent=user?user.name:local?'本机账本':'我的账号'
+ accountInfo.textContent=state.textContent
+ loginForm.reset();mode(false);auth.showModal()
+}
+function mode(v){registering=v;repeatLabel.hidden=!v;repeatPwd.required=v;repeatPwd.value='';pwd.autocomplete=v?'new-password':'current-password';regMode.classList.toggle('primary',v);loginMode.classList.toggle('primary',!v);enter.textContent=v?'注册并创建账本':'登录'}
+const enc=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join(''),random=n=>crypto.getRandomValues(new Uint8Array(n))
+const api='https://mwmujakjldxxthacyugo.supabase.co',pub='sb_publishable_kV6-8flFO5j5F9swhSGhWA_BpvGyxgp'
+async function sb(path,u,body,method='POST'){
+ const headers={apikey:pub,'Content-Type':'application/json','Prefer':'return=representation'}
+ if(u?.access)headers.Authorization='Bearer '+u.access
+ const r=await fetch(api+path,{method,headers,body:body?JSON.stringify(body):undefined,cache:'no-store',signal:AbortSignal.timeout(45000)})
+ let x=await r.json().catch(()=>null)
+ if(!r.ok)throw Error(r.status===429?'操作太频繁，请稍后重试':r.status===413?'图片过多，请压缩后重试':r.status===409?'已有新版本，请先同步':path.includes('signup')?'注册失败，用户名可能已使用':path.includes('/token')?'用户名或密码错误，请重新登录':r.status===401?'登录已过期，请重新登录':'暂时无法同步，请稍后重试')
+ return x
+}
+function to64(bytes){let s='';for(let i=0;i<bytes.length;i+=24576)s+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));return s}
+async function request(u,op,bytes){
+ if(!u.access){
+ let email='r2'+u.id.slice(0,48)+'@riyong.example.com'
+ let data=await sb('/auth/v1/'+(u.create?'signup':'token?grant_type=password'),null,{email,password:u.proof})
+ if(!data?.access_token)throw Error('账号未启用，请联系管理员')
+ u.access=data.access_token;u.owner=data.user.id;u.refresh=data.refresh_token;u.until=Date.now()+data.expires_in*1000-60000
+ }else if(Date.now()>u.until){
+ let data=await sb('/auth/v1/token?grant_type=refresh_token',null,{refresh_token:u.refresh})
+ u.access=data.access_token;u.refresh=data.refresh_token;u.until=Date.now()+data.expires_in*1000-60000
+ }
+ const path='/rest/v1/riyong_books?owner_id=eq.'+u.owner
+ if(op==='load'){
+ let rows=await sb(path+'&select=ciphertext,revision',u,null,'GET')
+ if(!rows?.length)return null
+ let row=rows[0]
+ return new Response(Uint8Array.from(atob(row.ciphertext),c=>c.charCodeAt(0)),{headers:{'x-version':row.revision}})
+ }
+ const revision=crypto.randomUUID(),payload={revision,ciphertext:to64(bytes)}
+ const rows=await sb(u.version?path+'&revision=eq.'+u.version+'&select=revision':'/rest/v1/riyong_books?select=revision',u,payload,u.version?'PATCH':'POST')
+ if(rows?.[0]?.revision!==revision)throw Error('其他设备已更新，请先同步最新账本')
+ return new Response('ok',{headers:{'x-version':revision}})
+}
+async function derive(name,password,create){
+ let u={name,id:hex(await crypto.subtle.digest('SHA-256',enc.encode(name)))}
+ u.create=create;u.salt=u.id.slice(0,32)
+ if(!/^[a-f0-9]{32}$/.test(u.salt))throw Error('账号服务不可用')
+ const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits'])
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode('riyong2/'+u.id+'/'+u.salt)},base,512)
+ u.proof=hex(bits.slice(0,32));u.key=await crypto.subtle.importKey('raw',bits.slice(32),'AES-GCM',false,['encrypt','decrypt'])
+ return u
+}
+async function upload(u,b,op){
+ const iv=random(12),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},u.key,enc.encode(JSON.stringify(b)))
+ const bytes=new Uint8Array(12+cipher.byteLength);bytes.set(iv);bytes.set(new Uint8Array(cipher),12)
+ if(bytes.length>24*1048576)throw Error('已超出 24 MB，请减少图片后重试。')
+ const r=await request(u,op,bytes)
+ u.version=r.headers.get('x-version');u.size=bytes.length
+ if(!u.version)throw Error('未收到同步版本，请重新登录确认')
+}
+async function loadCloud(u){
+ const r=await request(u,'load');if(!r){u.size=0;u.version=null;return blank()}const body=await r.arrayBuffer()
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:body.slice(0,12)},u.key,body.slice(12))
+ const b=checked(JSON.parse(new TextDecoder().decode(plain)))
+ u.version=r.headers.get('x-version');u.size=body.byteLength
+ return b
+}
+loginForm.onsubmit=e=>{
+ e.preventDefault()
+ const name=username.value.trim().normalize('NFKC').toLowerCase(),pw=pwd.value,create=registering
+ if(!/^[a-z0-9_\u4e00-\u9fff]{3,24}$/.test(name))return say('用户名请使用 3–24 位中文、字母、数字或下划线')
+ if(create&&pw!==repeatPwd.value)return say('两次密码输入不一致')
+ run(async()=>{
+ enter.textContent='连接中…'
+ try{
+ const u=await derive(name,pw,create)
+ let b=blank()
+ if(create){
+ if((book.rows.length||book.bg||book.day||book.week||Object.keys(book.dates).length)&&confirm('把当前本机账本和图片一起导入新账号吗？取消将创建空账本。'))b=book
+ await upload(u,b,'register')
+ }else b=await loadCloud(u)
+ user=u;book=b;loginForm.reset();auth.close();render();say(create?'注册成功，已登录':'登录成功')
+ }finally{enter.textContent=create?'注册并创建账本':'登录'}
+ })
+}
+function refreshBook(){return run(async()=>{book=await loadCloud(user);render();auth.close();say('已同步最新账本')})}
+function importLocal(){return run(async()=>{const a=await localRead();if(confirm('将本机 '+a.book.rows.length+' 笔记录和设置替换到云端？已有云端数据将被覆盖。')){await commit(a.book,selected);auth.close()}})}
+function logout(){return run(async()=>{const a=await localRead();user=null;rev=a.rev;book=a.book;auth.close();pics=[];large.removeAttribute('src');photosBox.replaceChildren();form.reset();preview.removeAttribute('style');choose(iso(new Date()));say('已切回本机账本')})}
+async function init(){
+ try{
+ db=await new Promise((resolve,reject)=>{const r=indexedDB.open('riyong-pages-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('book');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
+ const a=await localRead();rev=a.rev;book=a.book
+ }catch{say('本机存储不可用，请允许浏览器保存数据')}
+ render();main.inert=false
+}
+init()
+
+</script></html>
