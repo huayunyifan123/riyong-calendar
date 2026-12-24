@@ -36,16 +36,53 @@ header,nav{gap:5px}header button,header .primary{padding:9px 7px;font-size:13px}
 @media(max-width:360px){header svg{display:none}header button,header .primary{padding:8px 5px}#grid span{font-size:11px}}
 
 #toast{white-space:pre-line}#grid .painted.active{outline:2px solid #15654e;outline-offset:1px}#grid .painted.today{color:white}
+#prefs{width:min(470px,95%);overflow:hidden;padding:22px}
+#prefs[open],#prefForm{display:flex;flex-direction:column;min-height:0}
+.panels{overflow:auto;padding:0 4px 12px;min-height:0;overscroll-behavior:contain}
+#prefs h3{font-size:17px;margin:18px 0 8px}
+.tabs,.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tabs{background:#f0f4f2;border-radius:13px;padding:5px;margin-top:16px}
+.tabs button{border:0;background:transparent;color:#50645c;font-size:15px;padding:9px 0}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 2px 6px #183f3612;color:var(--accent);font-weight:700}
+.swatches button{font-size:14px;padding:11px 0;display:grid;gap:7px;justify-items:center}
+.swatches button:before{content:"";background:var(--sw);width:26px;height:26px;border-radius:50%}
+.swatches button[aria-pressed=true]{border:2px solid var(--sw);padding:10px 0}
+.bottom{border-top:1px solid #e8eee9;padding-top:15px;margin-top:6px}
+textarea{display:block;width:100%;margin-top:7px;resize:vertical;border:1px solid #dce5df;color:inherit;padding:10px;border-radius:10px;font:16px system-ui}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px 0 0;border-top:1px solid #edf1ee;font-size:15px}
+.switch input{appearance:none;background:#bbc9c4;padding:3px;width:42px;height:24px;border-radius:20px;border:0;margin:0}
+.switch input:checked{background:var(--accent)}.switch input:before{content:"";display:block;height:18px;width:18px;background:white;border-radius:50%}.switch input:checked:before{transform:translateX(18px)}
+.sample{margin-top:14px;background:#f2f7f4;border-radius:12px;font-size:14px;padding:10px 14px;line-height:1.7;overflow-wrap:anywhere}
+#eg{margin:6px 0}
+#reminder{overflow-wrap:anywhere}#reminder .link{float:right;color:#815213;background:#fffcf4;margin-left:8px}
+#reminder b{display:block}#toast{overflow-wrap:anywhere;pointer-events:none}
+.limits.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.limits.triple .row{flex-wrap:wrap}
+:root{--accent:#15654e;--soft:#e0f2e7}
+.primary,.switch input:checked,header svg rect{background:var(--accent);fill:var(--accent)}
+.primary:hover{background:var(--accent);filter:brightness(.91)}
+.link,.mini,.pick,#grid span,#grid .today{color:var(--accent)}
+#grid button.active:not(.painted){background:var(--soft)}
+#grid button.active,#grid button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#grid button.weekend:not(.painted):not(.active){background:var(--soft)}
+#grid button.painted span{color:white}
+body.dense #grid button{height:55px;padding:4px 0;gap:3px}
+body.tint:not(.custom){background-color:color-mix(in srgb,var(--soft) 48%,white)}
+body.tint .hero{background:linear-gradient(110deg,var(--soft),#fff9e1)}
+body.tint .hero svg{filter:hue-rotate(var(--rotate))}
+#backup p{font-size:15px;margin:14px 0}#backup .wide{margin-top:8px}
+@media(max-width:930px){.limits.triple .row{flex-direction:column;align-items:start;gap:4px}.limits.triple button{padding:12px}}
+@media(max-width:650px){.limits.triple{grid-template-columns:1fr 1fr}.limits.triple button:last-child{grid-column:1/-1}.limits.triple button:last-child .row{flex-direction:row}#prefs{padding:16px}.bottom{padding-top:10px}}
 </style>
 <main inert><header><strong class="row"><svg width="34" height="34" viewBox="0 0 34 34"><rect y="3" width="34" height="31" rx="9" fill="#15654e"/><path d="M10 2v6M24 2v6M7 13h20M11 21l4 4 8-8" stroke="white" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>日用记</strong><nav><button id="account" onclick="openAccount()">登录 / 注册</button><button onclick="settings()">设置</button><button class="primary" onclick="edit()">＋ 记一笔</button></nav></header>
 <div class="hero"><div><small id="monthLabel"></small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div><small>记账天数</small><b id="days"></b></div>
 <svg viewBox="0 0 450 160" aria-hidden="true"><circle cx="310" cy="58" r="35" fill="#ffd381"/><path fill="#b6d9bc" d="M0 160Q170 24 254 95T450 40V160"/><path fill="#80b79a" d="M60 160Q150 70 248 112Q310 140 450 48V160"/><path fill="#488f75" d="M120 160Q210 94 329 125L450 90V160"/><path fill="#28684f" d="M215 160Q340 133 450 102V160"/><path stroke="#426b56" stroke-width="2" fill="none" d="M181 48q8-3 12 4q3-8 12-8m6-15q6-2 10 3q3-6 9-5"/><path fill="#fff9e5" d="M332 132V107l17-15 17 15v17"/><path fill="#b66742" d="M326 108l23-21 23 21Z"/><path fill="#225645" d="M346 130v-14h8v13M384 122l-14-1 14-47 14 45M411 117l-13-2 13-60 15 57"/></svg></div>
 <div class="limits"><button onclick="settings()"><span class="row"><b>当日支出</b><span id="dailyText"></span></span><i><i id="dailyBar"></i></i></button>
-<button onclick="settings()"><span class="row"><b>本周支出</b><span id="weeklyText"></span></span><i><i id="weeklyBar"></i></i></button></div>
-<div id="reminder" role="status" hidden></div><div class="layout"><section><div class="row"><h2 id="titleMonth"></h2><nav><button aria-label="上个月" onclick="move(-1)">〈</button><button onclick="choose(iso(new Date()))">今天</button><button aria-label="下个月" onclick="move(1)">〉</button></nav></div><div class="week"></div><div id="grid"></div></section>
+<button onclick="settings()"><span class="row"><b>本周支出</b><span id="weeklyText"></span></span><i><i id="weeklyBar"></i></i></button>
+<button id="monthMeter" onclick="settings()" hidden><span class="row"><b>当月支出</b><span id="monthlyText"></span></span><i><i id="monthlyBar"></i></i></button></div>
+<div id="reminder" role="status" hidden><button class="link" id="shuffle" onclick="changeTip()">换一句</button><b id="budgetSummary"></b><span id="tipLine"></span></div><div class="layout"><section><div class="row"><h2 id="titleMonth"></h2><nav><button aria-label="上个月" onclick="move(-1)">〈</button><button onclick="choose(iso(new Date()))">今天</button><button aria-label="下个月" onclick="move(1)">〉</button></nav></div><div class="week"></div><div id="grid"></div></section>
 <section id="detail"><div class="row"><h2 id="dayTitle"></h2><small id="weekday"></small><button class="mini" onclick="theme(true)">当天背景</button></div><div class="row sum"><small id="count"></small><h2 id="subtotal"></h2></div><div id="list"></div>
 <div class="empty" id="empty"><svg width="110" viewBox="0 0 110 98"><circle cx="55" cy="49" r="45" fill="#edf6ed"/><g transform="rotate(-10 55 49)" stroke="#427e69" stroke-width="2.5" stroke-linejoin="round"><path d="M32 19H78V81L70 76L62 81L54 76L46 81L39 76L32 81Z" fill="white"/><path d="M42 33H68M42 44H58M42 61H68"/><circle cx="76" cy="57" r="16" fill="#ffda8d"/><path d="M70 50l6 7 6-7m-12 8h12m-6 0v7"/></g></svg><p>这一天还没有支出</p></div>
-<button class="primary" onclick="edit()">＋ 添加支出</button></section></div><footer><span id="state">正在读取账目…</span> · <button class="link" onclick="backup.showModal()">数据备份</button></footer></main><dialog id="modal"><form id="form"><div class="row"><h2 id="heading"></h2><button type="button" onclick="modal.close()">取消</button></div>
+<button class="primary" onclick="edit()">＋ 添加支出</button></section></div><footer><span id="state">正在读取账目…</span> · <button class="link" onclick="openBackup()">数据备份</button></footer></main><dialog id="modal"><form id="form"><div class="row"><h2 id="heading"></h2><button type="button" onclick="modal.close()">取消</button></div>
 <div class="pair"><label>金额（元）<input id="amount" inputmode="decimal" required autofocus placeholder="0.00" pattern="[0-9]{1,8}([.][0-9]{1,2})?"></label><label>分类<select id="cat"></select></label></div>
 <div class="pair"><label>日期<input id="dateField" type="date" min="1000-01-01" max="9999-12-31" required></label><label>具体时间<input id="clockField" type="time"></label></div>
 <label>消费原因<input id="reason" maxlength="120" placeholder="例如，加班太晚，打车回家"></label>
@@ -53,15 +90,54 @@ header,nav{gap:5px}header button,header .primary{padding:9px 7px;font-size:13px}
 <div class="row"><b>消费图片</b><label class="pick">＋ 添加图片<input type="file" accept="image/*" multiple onchange="photos(this)"></label></div>
 <div id="photosBox" class="pictures"></div><small>最多 3 张，自动压缩保存。请遮挡敏感信息。</small>
 <div class="row actions"><button type="button" id="del">删除</button><button class="primary" style="flex:1">保存支出</button></div></form></dialog>
-<dialog id="prefs"><form id="prefForm"><div class="row"><h2>个人设置</h2><button type="button" onclick="prefs.close()">关闭</button></div>
-<h3>花费提醒</h3><div class="pair"><label>每天（元）<input type="number" min="0" max="99999999" step=".01" id="dayCap" placeholder="不限"></label><label>每周（元）<input type="number" min="0" max="99999999" step=".01" id="weekCap" placeholder="不限"></label></div>
-<small>周一至周日累计，超过额度时提醒。留空或填 0 可关闭。</small>
-<button class="primary wide">保存额度</button></form>
-<h3>外观与数据</h3><div class="row wrap"><button onclick="theme(false)">全局背景</button><button onclick="theme(true)">当天背景</button><button onclick="backup.showModal()">数据备份</button></div></dialog>
+<dialog id="prefs">
+<div class="row"><h2>个人设置</h2><button class="link" onclick="prefs.close()">关闭</button></div>
+<div class="tabs" id="tabs"><button onclick="panel(0)">预算</button><button onclick="panel(1)">提醒</button><button onclick="panel(2)">记账</button><button onclick="panel(3)">外观</button></div>
+<form id="prefForm" novalidate>
+<div class="panels">
+<div>
+<h3>花费额度</h3>
+<div class="pair"><label>每天（元）<input type="number" min="0" max="99999999" step=".01" id="dayCap" placeholder="不限"></label><label>每周（元）<input type="number" min="0" max="99999999" step=".01" id="weekCap" placeholder="不限"></label></div>
+<label>每月（元）<input type="number" min="0" max="99999999" step=".01" id="monthCap" placeholder="不限"></label>
+<small>每项单独计算，留空或填 0 可关闭。月额度从每月 1 日开始计算。</small>
+<label>每周从哪天开始<select id="firstDay"><option value="1">周一至周日</option><option value="0">周日至周六</option></select></label>
+</div>
+<div hidden>
+<h3>给自己的一句提醒</h3>
+<label>提醒时机<select id="threshold"><option value="100">超过额度时</option><option value="90">达到 90% 时提前提醒</option><option value="80">达到 80% 时提前提醒</option><option value="0">仅显示进度条</option></select></label>
+<label>提醒语气<select id="tone" onchange="previewMsg()"><option value="mix">随机轮换</option><option value="soft">温柔鼓励</option><option value="fun">轻松俏皮</option><option value="tip">实用建议</option><option value="mine">只用自己写的</option></select></label>
+<label>我的提醒语（每行一句）<textarea id="phrases" rows="3" maxlength="600" placeholder="例如，先放进收藏夹，明天再决定。" oninput="previewMsg()"></textarea></label>
+<small>「随机轮换」也会加入你写的话。保存新支出时会换一句。</small>
+<div class="sample"><div class="row"><b>效果预览</b><button type="button" class="link" onclick="previewMsg()">换一句</button></div><div id="eg"></div></div>
+</div>
+<div hidden>
+<h3>记账习惯</h3>
+<label>默认分类<select id="defaultCat"><option value="">沿用最近一笔</option></select></label>
+<label>当天明细排序<select id="sorting"><option value="desc">时间从晚到早</option><option value="asc">时间从早到晚</option><option value="sum">金额从高到低</option></select></label>
+<label class="switch">自动填入当前时间<input id="autoClock" type="checkbox"></label>
+<label class="switch">明细显示图片缩略图<input id="thumbs" type="checkbox"></label>
+<small>关闭缩略图后仍可点开明细查看原图。</small>
+</div>
+<div hidden>
+<h3>日历配色</h3>
+<div class="swatches" id="colors"></div>
+<label class="switch">突出显示周末<input id="weekEnd" type="checkbox"></label>
+<label class="switch">紧凑日历<input id="compact" type="checkbox"></label>
+<h3>自定义背景</h3><div class="pair"><button type="button" onclick="theme(false)">整页背景</button><button type="button" onclick="theme(true)">选中日期背景</button></div>
+<small id="bgHint"></small>
+</div>
+</div>
+<div class="row bottom"><button type="button" class="link" onclick="openBackup()">数据备份</button><button class="primary">保存设置</button></div></form></dialog>
 <dialog id="paint"><div class="row"><h2 id="themeTitle"></h2><button onclick="paint.close()">取消</button></div><div id="preview"></div>
 <div class="row wrap"><label class="pick">上传背景图<input type="file" accept="image/*" onchange="bgPhoto(this)"></label><label class="row">自选颜色<input type="color" id="colorPicker" oninput="showBg(this.value)"></label></div>
 <div class="row"><button onclick="showBg('')">恢复默认</button><button class="primary" onclick="applyBg()">应用背景</button></div></dialog>
-<dialog id="backup"><div class="row"><h2>数据备份</h2><button onclick="backup.close()">关闭</button></div><p>包含全部账目、照片、背景和额度。备份文件未加密，请妥善保管。恢复将替换当前账本。</p><button class="primary" onclick="downloadData()">导出备份</button><button onclick="file.click()">恢复备份</button><input type="file" accept=".json" id="file" hidden></dialog>
+<dialog id="backup"><div class="row"><h2>数据备份</h2><button onclick="backup.close()">关闭</button></div>
+<div class="sample"><b id="backupInfo"></b><div id="backupNote"></div></div>
+<p>备份会把此刻的账目、图片、背景和设置下载为一份 JSON 文件，不会改变现有记录。文件不会随记账自动更新。</p>
+<button class="primary wide" onclick="downloadData()">下载当前账本备份</button>
+<small>备份文件未加密，不含账号密码。请保存在私人设备上。</small>
+<h3>从文件恢复</h3><p>恢复会替换当前账本，无法合并。登录后恢复也会更新云端。建议先下载当前账本再操作。</p>
+<button class="wide" onclick="file.click()">选择 JSON 备份文件</button><input type="file" accept=".json" id="file" hidden></dialog>
 <dialog id="auth"><div class="row"><h2 id="accountTitle">我的账号</h2><button onclick="auth.close()">关闭</button></div>
 <form id="loginForm"><div class="pair modes"><button id="loginMode" type="button" onclick="mode(false)">登录</button><button id="regMode" type="button" onclick="mode(true)">注册</button></div>
 <label>用户名<input id="username" autocomplete="username" required minlength="3" maxlength="24" placeholder="3–24 位中文、字母、数字或下划线"></label>
@@ -70,7 +146,7 @@ header,nav{gap:5px}header button,header .primary{padding:9px 7px;font-size:13px}
 <small>本版与茶记及旧站账号独立。云端账本用密码加密，忘记密码无法找回。关闭页面后须重新登录。本机账本不会自动上传。</small>
 <button class="primary wide" id="enter">登录</button></form>
 <div id="profile" hidden><p id="accountInfo"></p><button class="wide" onclick="refreshBook()">同步最新账本</button><button class="wide" onclick="importLocal()">导入本机账本</button><button class="wide" onclick="logout()">退出账号</button></div>
-<div id="offline" hidden><p>本机版可以离线记账。注册和同步请打开在线版，再用「数据备份」导入本机账本。</p><button onclick="backup.showModal()">数据备份</button></div></dialog>
+<div id="offline" hidden><p>本机版可以离线记账。注册和同步请打开在线版，再用「数据备份」导入本机账本。</p><button onclick="openBackup()">数据备份</button></div></dialog>
 <dialog id="zoom" onclick="zoom.close()"><img id="large" alt="消费图片"></dialog>
 <div id="toast" role="status" popover="manual"></div>
 <script>
@@ -84,18 +160,18 @@ function render(){
 data=book.rows;paintSurface(document.body,book.bg);document.body.classList.toggle("custom",!!book.bg);updateBudget();
 let [y,m,d]=selected.split('-').map(Number),today=iso(new Date()),month=selected.slice(0,7),rows=data.filter(x=>x.d.startsWith(month)),daily={}
 for(let r of rows)daily[r.d]=(daily[r.d]||0)+r.c
-let last=new Date(y,m,0).getDate(),offset=(new Date(y,m-1,1).getDay()+6)%7
+let last=new Date(y,m,0).getDate(),offset=(new Date(y,m-1,1).getDay()+7-opt.first)%7
 titleMonth.textContent=y+' 年 '+m+' 月';monthLabel.textContent=m+' 月总支出';total.textContent=money(sum(rows));avg.textContent=money(sum(rows)/(today.startsWith(month)?+today.slice(-2):last));days.textContent=Object.keys(daily).length+' 天'
 grid.replaceChildren()
 for(let i=0;i<Math.ceil((last+offset)/7)*7;i++){
 let dt=new Date(y,m-1,i-offset+1),s=iso(dt),b=document.createElement('button'),v=daily[s]
 b.className=(s===selected?'active ':'')+(today===s?'today ':'')+(dt.getMonth()+1!==m?'off':'')
-b.textContent=dt.getDate();b.onclick=()=>{choose(s);if(innerWidth<=900)detail.scrollIntoView({behavior:"smooth",block:"nearest"})};b.disabled=s.length!==10||s<'1000'
+if(opt.weekend&&[0,6].includes(dt.getDay()))b.classList.add("weekend");b.textContent=dt.getDate();b.onclick=()=>{choose(s);if(innerWidth<=900)detail.scrollIntoView({behavior:"smooth",block:"nearest"})};b.disabled=s.length!==10||s<'1000'
 if(v){let a=document.createElement('span');a.textContent=v>=100000?+(v/1000000).toFixed(2)+'万':v/100;b.append(a);b.title=money(v)}
 if(book.dates[s])paintSurface(b,book.dates[s],true);grid.append(b)}
 dayTitle.textContent=m+' 月 '+d+' 日';weekday.textContent=(today===selected?'今天 · ':'')+'星期'+week[(new Date(y,m-1,d).getDay()+6)%7]
 let items=rows.filter(x=>x.d===selected);subtotal.textContent=money(sum(items));count.textContent='当日支出 · '+items.length+' 笔';empty.hidden=!!items.length;list.replaceChildren()
-items.sort((a,b)=>(b.time||'').localeCompare(a.time||''))
+items.sort((a,b)=>opt.order==='sum'?b.c-a.c:((b.time||'').localeCompare(a.time||''))*(opt.order==='asc'?-1:1))
 for(let r of items){
  let b=document.createElement('button');b.className='row entry'
  b.innerHTML='<div><b></b><small></small><small></small></div><strong style="font-size:16px;letter-spacing:0"></strong>'
@@ -103,7 +179,7 @@ for(let r of items){
  b.querySelector('small').textContent=[r.time,r.reason].filter(Boolean).join(' · ')
  b.querySelectorAll('small')[1].textContent=r.n
  b.lastChild.textContent=money(r.c)
- if(r.pics?.length)b.prepend(image(r.pics[0]))
+ if(opt.images&&r.pics?.length)b.prepend(image(r.pics[0]))
  b.onclick=()=>edit(data.indexOf(r));list.append(b)
 }
 }
@@ -116,25 +192,106 @@ function say(msg){
  else toast.style.display='block'
  timer=setTimeout(()=>toast.hidePopover?toast.hidePopover():toast.style.display='none',3800)
 }
+const palette=[['松绿','#15654e','#def2e7',0],['海蓝','#245c91','#dcedfc',65],['藤紫','#694d99','#eee6fb',140],['陶橙','#9e4926','#fbe9db',245]]
+const sayings={
+ soft:['今天的辛苦也值得被照顾。先留好吃饭和回家的钱。','偶尔多花一点也没关系，记下来就好。','能坚持记账已经很棒了，慢慢调整就好。','如果是照顾自己需要的钱，就安心花吧。','今天有意外开销吗？给自己留一点余地。','先深呼吸，今天还有很多不花钱的小快乐。','预算可以调整，别让数字坏了好心情。','这笔钱换来了什么？值得的快乐也可以记下来。'],
+ fun:['购物车可以过夜，喜欢的东西明天再见。','钱包想放个小假，陪它去散散步吧。','今天的省钱彩蛋，可能藏在冰箱里。','给下一个想买的东西安排一天冷静期吧。','钱包举起小黄旗，先一起看看账单吧。','下一站，收藏夹。结账的事明天再说。','今天来场寻宝游戏，找找家里没用完的好东西。','让外卖软件歇一会儿，看看家里有什么好吃的。'],
+ tip:['先预留接下来几天的餐费和交通费。','翻一下最近三笔开销，挑一笔下次可以省的。','下单前想想，家里有没有能替代的东西？','遇到一次性大额支出，可以在原因里标记一下。','看看有没有很久没用的自动续费服务。','把想买的东西列个清单，先选最需要的那件。','如果经常超出，试着按实际生活成本调整额度。','先把必要开销列出来，再安排剩下的预算。']
+}
+const defaults={theme:0,first:1,threshold:100,tone:'mix',phrases:'',category:'餐饮',order:'desc',auto:true,images:true,weekend:false,dense:false}
+function optionsOf(b){
+ let p={...defaults,...b.prefs}
+ if(![0,1,2,3].includes(p.theme))p.theme=0
+ if(![0,1].includes(p.first))p.first=1
+ if(![0,80,90,100].includes(p.threshold))p.threshold=100
+ if(!['mix','soft','tip','fun','mine'].includes(p.tone))p.tone='mix'
+ if(typeof p.phrases!=='string')p.phrases=''
+ if(!cats.includes(p.category)&&p.category!=='')p.category='餐饮'
+ if(!['asc','desc','sum'].includes(p.order))p.order='desc'
+ return p
+}
+let opt=defaults,tempColor=0,lastExample='',lastTip='',tipKey='',budgetText=''
+function pool(t,p){
+ let lines=p.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+ return t==='mine'?lines:t==='mix'?[...Object.values(sayings).flat(),...lines]:sayings[t]
+}
+function pick(t,p,prev){
+ const all=pool(t,p),others=all.filter(x=>x!==prev)
+ return others[Math.floor(Math.random()*others.length)]||all[0]||''
+}
+function previewMsg(){
+ lastExample=pick(tone.value,phrases.value,lastExample)
+ eg.textContent=lastExample||'在上面写一句给自己的话吧。'
+}
+function changeTip(){
+ lastTip=pick(opt.tone,opt.phrases,lastTip)
+ tipLine.textContent=lastTip
+ shuffle.hidden= new Set(pool(opt.tone,opt.phrases)).size<2
+}
+function sizeLabel(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
+function openBackup(){
+ backupInfo.textContent=(user?'云端账本 · '+user.name:'本机账本')+' · '+book.rows.length+' 笔支出'
+ backupNote.textContent=user?'已同步表示最近一次云端读写成功。当前账本用量为 '+sizeLabel(user.size)+'，上限 24 MB。换设备登录即可读取最新账目。':'账目只在当前浏览器里。清除网站数据或更换设备前，建议先下载备份。'
+ backup.showModal()
+}
 function updateBudget(){
+ opt=optionsOf(book)
+ const [,accent,soft,rotate]=palette[opt.theme]
+ const root=document.documentElement.style
+ root.setProperty('--accent',accent);root.setProperty('--soft',soft);root.setProperty('--rotate',rotate+'deg')
+ document.body.classList.toggle('dense',!!opt.dense);document.body.classList.toggle('tint',!!opt.theme)
+ document.querySelector('.week').innerHTML=[...(opt.first?week:'日一二三四五六')].map(x=>'<div>'+x+'</div>').join('')
  account.textContent=user?'我的账号':local?'本机版':'登录 / 注册'
- state.textContent=user?'已同步 · '+user.name+' · '+(user.size/1048576).toFixed(2)+' / 24 MB':'仅保存在本机浏览器，请定期备份'
+ state.textContent=user?'已同步 · '+user.name+' · 已用 '+sizeLabel(user.size)+' / 24 MB':'仅保存在本机浏览器，请定期备份'
  let start=new Date(selected+'T12:00:00')
- start.setDate(start.getDate()-(start.getDay()+6)%7)
+ start.setDate(start.getDate()-(start.getDay()+7-opt.first)%7)
  let end=new Date(start);end.setDate(end.getDate()+6)
  const a=iso(start),z=iso(end),rows=book.rows,msg=[]
- function meter(total,limit,txt,bar,label,words){
+ function meter(total,limit,txt,bar,label){
  txt.textContent=money(total)+(limit?' / '+money(limit):' · 设置额度')
  bar.style.width=(limit?Math.min(100,total/limit*100):0)+'%'
- bar.style.background=limit&&total>limit?'#d58a3a':''
- if(limit&&total>limit)msg.push(label+'已超出 '+money(total-limit)+'。'+words)
+ const early=opt.threshold>0&&opt.threshold<100&&total*100>=limit*opt.threshold
+ bar.style.background=limit&&(total>limit||early)?'#d58a3a':'var(--accent)'
+ if(!limit||!opt.threshold)return
+ if(total>limit)msg.push(label+'超出 '+money(total-limit))
+ else if(early)msg.push(label+(total===limit?'额度刚好用完':'剩余 '+money(limit-total)))
  }
- meter(sum(rows.filter(r=>r.d===selected)),book.day,dailyText,dailyBar,'当天','辛苦啦，下一笔非必要开销可以留到明天再想想。')
- meter(sum(rows.filter(r=>r.d>=a&&r.d<=z)),book.week,weeklyText,weeklyBar,'本周','别着急，看看哪些支出可以缓一缓吧。')
- weeklyText.title=a+' 至 '+z;reminder.hidden=!msg.length;reminder.textContent=msg.join('\n')
+ meter(sum(rows.filter(r=>r.d===selected)),book.day,dailyText,dailyBar,'当天')
+ meter(sum(rows.filter(r=>r.d>=a&&r.d<=z)),book.week,weeklyText,weeklyBar,'本周')
+ monthMeter.hidden=!book.month
+ monthMeter.parentElement.classList.toggle('triple',!!book.month)
+ if(book.month)meter(sum(rows.filter(r=>r.d.startsWith(selected.slice(0,7)))),book.month,monthlyText,monthlyBar,'当月')
+ weeklyText.title=a+' 至 '+z
+ reminder.hidden=!msg.length;budgetText=msg.join(' · ');budgetSummary.textContent=budgetText
+ const next=[user?.name,selected,rows.length,budgetText,opt.tone,opt.phrases].join('|')
+ if(next!==tipKey&&msg.length)changeTip()
+ if(!msg.length)tipLine.textContent=''
+ tipKey=next
 }
-function settings(){dayCap.value=book.day/100||'';weekCap.value=book.week/100||'';prefs.showModal()}
-prefForm.onsubmit=e=>{e.preventDefault();save({...book,day:Math.round(dayCap.value*100),week:Math.round(weekCap.value*100)},selected,prefs)}
+function panel(n){
+ Array.from(tabs.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ let box=document.querySelector('.panels')
+ Array.from(box.children).forEach((p,i)=>p.hidden=i!==n);box.scrollTop=0
+}
+function colorChoice(i){
+ tempColor=i;Array.from(colors.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===i)))
+}
+palette.forEach(([title,c],i)=>{let b=document.createElement('button');b.type='button';b.style.setProperty('--sw',c);b.textContent=title;b.onclick=()=>colorChoice(i);colors.append(b)})
+cats.forEach(t=>defaultCat.add(new Option(t,t)))
+function settings(){
+ dayCap.value=book.day/100||'';weekCap.value=book.week/100||'';monthCap.value=book.month/100||''
+ firstDay.value=opt.first;threshold.value=opt.threshold;tone.value=opt.tone;phrases.value=opt.phrases
+ defaultCat.value=opt.category;sorting.value=opt.order;autoClock.checked=opt.auto;thumbs.checked=opt.images;weekEnd.checked=opt.weekend;compact.checked=opt.dense
+ bgHint.textContent='选中日期为 '+selected+'。背景单独应用，不影响其他设置。'
+ colorChoice(opt.theme);previewMsg();panel(0);prefs.showModal()
+}
+prefForm.onsubmit=e=>{
+ e.preventDefault()
+ for(const f of [dayCap,weekCap,monthCap])if(!f.validity.valid){panel(0);f.reportValidity();return}
+ if(tone.value==='mine'&&!phrases.value.trim()){panel(1);phrases.focus();return say('请至少写一句自己的提醒语')}
+ const next={theme:tempColor,first:+firstDay.value,threshold:+threshold.value,tone:tone.value,phrases:phrases.value.trim(),category:defaultCat.value,order:sorting.value,auto:autoClock.checked,images:thumbs.checked,weekend:weekEnd.checked,dense:compact.checked}
+ save({...book,prefs:next,day:Math.round(dayCap.value*100),week:Math.round(weekCap.value*100),month:Math.round(monthCap.value*100)},selected,prefs)
+}
 function image(src){let im=new Image();im.src=src;im.alt='查看消费图片';im.onclick=e=>{e.stopPropagation();large.src=src;zoom.showModal()};return im}
 function showPics(){
  photosBox.replaceChildren()
@@ -167,7 +324,7 @@ function showBg(v){bg=v;paintSurface(preview,v);colorPicker.value=v.startsWith('
 async function bgPhoto(el){let f=el.files[0];el.value='';if(f)await run(async()=>showBg(await compress(f,single?480:1600)))}
 function applyBg(){let next={...book,dates:{...book.dates}};if(single){if(bg)next.dates[selected]=bg;else delete next.dates[selected]}else next.bg=bg;save(next,selected,paint)}
 function edit(i=-1){
- index=i;let r=data[i];heading.textContent=r?'编辑支出':'记一笔';amount.value=r?r.c/100:'';cat.value=r?.t||cats[0];dateField.value=r?.d||selected;clockField.value=r?r.time||'':new Date().toTimeString().slice(0,5);reason.value=r?.reason||'';note.value=r?.n||'';pics=[...(r?.pics||[])];showPics();del.hidden=!r;modal.showModal();amount.focus()
+ index=i;let r=data[i];heading.textContent=r?'编辑支出':'记一笔';amount.value=r?r.c/100:'';cat.value=r?.t||opt.category||data[0]?.t||cats[0];dateField.value=r?.d||selected;clockField.value=r?r.time||'':(opt.auto?new Date().toTimeString().slice(0,5):'');reason.value=r?.reason||'';note.value=r?.n||'';pics=[...(r?.pics||[])];showPics();del.hidden=!r;modal.showModal();amount.focus()
 }
 form.onsubmit=e=>{
  e.preventDefault()
@@ -176,17 +333,17 @@ form.onsubmit=e=>{
  let a=data.slice();if(index<0)a.unshift(r);else a[index]=r;save({...book,rows:a},r.d,modal)
 }
 del.onclick=()=>{if(confirm('确定删除这笔支出及其图片？'))save({...book,rows:data.filter((_,i)=>i!==index)},selected,modal)}
-function downloadData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(book)],{type:'application/json'}));a.download='日用记-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function downloadData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(book)],{type:'application/json'}));a.download='日用记-'+iso(new Date())+'-'+new Date().toTimeString().slice(0,8).replaceAll(':','')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 const validDate=d=>typeof d==='string'&&d.length===10&&d>='1000'&&iso(new Date(d+'T12:00:00'))===d
 const photo=v=>typeof v==='string'&&v.length<1500001&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(v)
 const surface=v=>v===''||/^#[0-9a-f]{6}$/i.test(v)&&typeof v==='string'||photo(v)
 function checked(a){
  if(Array.isArray(a))a={...blank(),rows:a}
  const cents=v=>Number.isSafeInteger(v)&&v>=0&&v<1e10
- if(a?.v!==2||!Array.isArray(a.rows)||!cents(a.day)||!cents(a.week)||!surface(a.bg)||!a.dates||typeof a.dates!=='object'||Array.isArray(a.dates)||!Object.entries(a.dates).every(([d,v])=>validDate(d)&&surface(v))||!a.rows.every(r=>validDate(r.d)&&cents(r.c)&&r.c>0&&cats.includes(r.t)&&typeof r.n==='string'&&r.n.length<=100&&(!r.reason||typeof r.reason==='string'&&r.reason.length<=120)&&(!r.time||typeof r.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))&&(r.pics===undefined||Array.isArray(r.pics)&&r.pics.length<=3&&r.pics.every(photo))))throw Error('备份格式不正确')
+ if(a?.v!==2||(a.month!==undefined&&!cents(a.month))||!Array.isArray(a.rows)||!cents(a.day)||!cents(a.week)||!surface(a.bg)||!a.dates||typeof a.dates!=='object'||Array.isArray(a.dates)||!Object.entries(a.dates).every(([d,v])=>validDate(d)&&surface(v))||!a.rows.every(r=>validDate(r.d)&&cents(r.c)&&r.c>0&&cats.includes(r.t)&&typeof r.n==='string'&&r.n.length<=100&&(!r.reason||typeof r.reason==='string'&&r.reason.length<=120)&&(!r.time||typeof r.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time))&&(r.pics===undefined||Array.isArray(r.pics)&&r.pics.length<=3&&r.pics.every(photo))))throw Error('备份格式不正确')
  return a
 }
-file.onchange=()=>run(async()=>{const f=file.files[0];file.value='';if(!f)return;const a=checked(JSON.parse(await f.text()));if(confirm('用 '+a.rows.length+' 笔支出和备份设置替换当前账本？')){await commit(a,a.rows[0]?.d||selected);backup.close();prefs.close()}})
+file.onchange=()=>run(async()=>{const f=file.files[0];file.value='';if(!f)return;const a=checked(JSON.parse(await f.text()));if(confirm('即将用备份中的 '+a.rows.length+' 笔支出、图片和设置，替换'+(user?'云端账号 '+user.name:'本机')+' 的 '+book.rows.length+' 笔记录。确定继续？')){await commit(a,a.rows[0]?.d||selected);backup.close();prefs.close();auth.close()}})
 async function run(fn){
  if(busy)return
  busy=true
@@ -210,7 +367,7 @@ async function commit(next,date){
  if(user)await upload(user,next,'save');else await localWrite(next)
  book=next;choose(date);say(user?'已同步到账户':'已保存在本机')
 }
-function save(next,date,dialog){return run(async()=>{await commit(next,date);dialog.close();if(!reminder.hidden&&(dialog===modal||dialog===prefs)){say(reminder.textContent);reminder.scrollIntoView({block:'nearest',behavior:'smooth'})}})}
+function save(next,date,dialog){return run(async()=>{await commit(next,date);dialog.close();if(!reminder.hidden&&(dialog===modal||dialog===prefs)){if(dialog===modal)say(budgetText+'。'+tipLine.textContent);reminder.scrollIntoView({block:'nearest',behavior:'smooth'})}})}
 function openAccount(){
  offline.hidden=!local;profile.hidden=!user;loginForm.hidden=local||!!user
  accountTitle.textContent=user?user.name:local?'本机账本':'我的账号'
@@ -286,7 +443,7 @@ loginForm.onsubmit=e=>{
  const u=await derive(name,pw,create)
  let b=blank()
  if(create){
- if((book.rows.length||book.bg||book.day||book.week||Object.keys(book.dates).length)&&confirm('把当前本机账本和图片一起导入新账号吗？取消将创建空账本。'))b=book
+ if((book.rows.length||book.prefs||book.bg||book.day||book.week||Object.keys(book.dates).length)&&confirm('把当前本机账本和图片一起导入新账号吗？取消将创建空账本。'))b=book
  await upload(u,b,'register')
  }else b=await loadCloud(u)
  user=u;book=b;loginForm.reset();auth.close();render();say(create?'注册成功，已登录':'登录成功')
